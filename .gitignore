@@ -17,3 +17,7 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+chroma_db/
+rag_db/
+eval_results.json
