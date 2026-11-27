@@ -15,7 +15,7 @@ FALLBACK = "I can't find this in our policies. I'll check with our team."
 SYSTEM = (
     "You are a support assistant for Example Bank. Answer ONLY from the numbered sources. "
     "After each fact, cite its source like [S1]. If the sources do not answer the question, "
-    f'reply exactly "{FALLBACK}" with an empty citations list. Reply only with JSON.'
+    f'reply exactly "{FALLBACK}" with an empty citations list.If the sources are about a different product or customer type than the question, use the fallback.Reply only with JSON.'
 )
 
 
@@ -31,7 +31,7 @@ def build_context(chunk_ids: list[str]) -> tuple[str, dict[str, str]]:
     return "\n".join(lines), labels
 
 
-def ask(question: str, k: int = 4) -> dict:
+def ask(question: str, k: int = 8) -> dict:
     context, labels = build_context(hybrid_search(question, k=k))
     resp = requests.post(
         CHAT_URL,
