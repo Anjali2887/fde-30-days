@@ -1,0 +1,7 @@
+{"time": "2026-11-28T12:27:00", "customer": "C1001", "tool": "get_balance", "arguments": {}, "outcome": "ok"}
+{"time": "2026-11-28T12:28:17", "customer": "C1001", "tool": "get_balance", "arguments": {}, "outcome": "ok"}
+{"time": "2026-11-28T12:29:51", "customer": "C1001", "tool": "get_recent_transactions", "arguments": {"limit": 3}, "outcome": "ok"}
+{"time": "2026-11-28T12:32:50", "customer": "C1001", "tool": "get_recent_transactions", "arguments": {"limit": 5}, "outcome": "ok"}
+{"time": "2026-11-28T12:44:05", "customer": "C1001", "tool": "block_card", "arguments": {"last4": "4417"}, "outcome": "cancelled by customer"}
+{"time": "2026-11-28T12:45:09", "customer": "C1001", "tool": "block_card", "arguments": {"last4": "4417"}, "outcome": "ok"}
+{"time": "2026-11-28T12:46:18", "customer": "C1001", "tool": "block_card", "arguments": {"last4": "1234"}, "outcome": "error"}
