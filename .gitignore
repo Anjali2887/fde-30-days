@@ -21,3 +21,5 @@ Thumbs.db
 chroma_db/
 rag_db/
 eval_results.json
+
+audit_log.jsonl
