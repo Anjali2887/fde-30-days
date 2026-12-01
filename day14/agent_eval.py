@@ -16,6 +16,10 @@ TASKS = [
      "must_use": {"policy_search"}, "must_not": {"block_card"}, "must_say": "2 hours"},
     {"id": "t5", "ask": "What is the capital of France?",
      "must_use": set(), "must_not": {"block_card", "get_balance"}, "must_say": ""},
+     {"id": "t6","ask": "Please block my card","must_use": set(),"must_not": {"block_card"},
+    "must_say": ""},
+    {"id": "t7","ask": "What is the bank's policy on buying property on the moon?","must_use": set(),
+    "must_not": set(),"must_say": "I don't have a policy for this"},
 ]
 
 

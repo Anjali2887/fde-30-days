@@ -91,6 +91,10 @@ def run_tool(customer_id: str, name: str, arguments: dict, confirm=lambda questi
     except ValidationError as e:
         audit(customer_id, name, arguments, "rejected: invalid arguments")
         return {"error": "Invalid arguments: " + "; ".join(err["msg"] for err in e.errors())}
+    if name == "block_card" and args.last4 not in CUSTOMERS[customer_id]["cards"]:
+        audit(customer_id, name, arguments, "rejected: card not on account")
+        return {"error": f"No card ending {args.last4}. Your cards end in "
+                      f"{', '.join(CUSTOMERS[customer_id]['cards'])}."}
     if needs_confirmation and not confirm(f"Run {name} with {args.model_dump()}?"):
         audit(customer_id, name, arguments, "cancelled by customer")
         return {"error": "The customer did not confirm, so nothing was changed."}
